@@ -75,26 +75,75 @@ class DoublyLinkedList {
   }
 
   countOccurrences(value) {
-    throw new Error(
-      "TODO RETO: Implementar countOccurrences(value) en DoublyLinkedList."
-    );
+  let count = 0;
+  let current = this.head;
+
+  while (current !== null) {
+    if (this._isSameValue(current.value, value)) {
+      count++;
+    }
+    current = current.next;
   }
+
+  return count;
+}
 
   clean() {
-    throw new Error("TODO RETO: Implementar clean() en DoublyLinkedList.");
+  const removed = this._size;
+  this.head = null;
+  this.tail = null;
+  this._size = 0;
+  return removed;
+}
+
+ reverseInPlace() {
+  let current = this.head;
+
+  while (current !== null) {
+    const next = current.next;
+    current.next = current.previous;
+    current.previous = next;
+    current = next;
   }
 
-  reverseInPlace() {
-    throw new Error(
-      "TODO RETO: Implementar reverseInPlace() en DoublyLinkedList."
-    );
-  }
+  const temp = this.head;
+  this.head = this.tail;
+  this.tail = temp;
+}
 
   removeDuplicates() {
-    throw new Error(
-      "TODO RETO: Implementar removeDuplicates() en DoublyLinkedList."
-    );
+  let removed = 0;
+  let current = this.head;
+
+  while (current !== null) {
+    let runner = current.next;
+
+    while (runner !== null) {
+      const nextRunner = runner.next;
+
+      if (this._isSameValue(runner.value, current.value)) {
+        if (runner.previous !== null) {
+          runner.previous.next = runner.next;
+        }
+
+        if (runner.next !== null) {
+          runner.next.previous = runner.previous;
+        } else {
+          this.tail = runner.previous;
+        }
+
+        this._size--;
+        removed++;
+      }
+
+      runner = nextRunner;
+    }
+
+    current = current.next;
   }
+
+  return removed;
+}
 
   size() {
     return this._size;

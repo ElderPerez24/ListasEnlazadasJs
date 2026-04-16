@@ -54,26 +54,67 @@ class SinglyLinkedList {
   }
 
   countOccurrences(value) {
-    throw new Error(
-      "TODO RETO: Implementar countOccurrences(value) en SinglyLinkedList."
-    );
+  let count = 0;
+  let current = this.head;
+
+  while (current !== null) {
+    if (this._isSameValue(current.value, value)) {
+      count++;
+    }
+    current = current.next;
   }
+
+  return count;
+}
 
   clean() {
-    throw new Error("TODO RETO: Implementar clean() en SinglyLinkedList.");
-  }
+  const removed = this._size;
+  this.head = null;
+  this.tail = null;
+  this._size = 0;
+  return removed;
+}
 
   reverseInPlace() {
-    throw new Error(
-      "TODO RETO: Implementar reverseInPlace() en SinglyLinkedList."
-    );
+  let previous = null;
+  let current = this.head;
+  this.tail = this.head;
+
+  while (current !== null) {
+    const next = current.next;
+    current.next = previous;
+    previous = current;
+    current = next;
   }
 
+  this.head = previous;
+}
+
   removeDuplicates() {
-    throw new Error(
-      "TODO RETO: Implementar removeDuplicates() en SinglyLinkedList."
-    );
+  let removed = 0;
+  let current = this.head;
+
+  while (current !== null) {
+    let runner = current;
+
+    while (runner.next !== null) {
+      if (this._isSameValue(runner.next.value, current.value)) {
+        if (runner.next === this.tail) {
+          this.tail = runner;
+        }
+        runner.next = runner.next.next;
+        this._size--;
+        removed++;
+      } else {
+        runner = runner.next;
+      }
+    }
+
+    current = current.next;
   }
+
+  return removed;
+}
 
   size() {
     return this._size;
